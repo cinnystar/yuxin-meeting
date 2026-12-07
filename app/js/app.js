@@ -113,7 +113,7 @@ const ymd=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0'
 const lastDay=(y,m)=>new Date(y,m,0).getDate();
 function parseTodo(text,mDate,mType){
   let who='',task=text;
-  const w=/^([^：:]{1,14})[：:]\s*(.+)$/.exec(text);
+  const w=/^([^：:]{1,20})[：:]\s*(.+)$/.exec(text);
   if(w){who=w[1].trim();task=w[2].trim()}
   // 廠長會議沒寫交辦對象的，一律歸給「各廠長」
   if(!who&&mType==='廠長會議')who='各廠長';
