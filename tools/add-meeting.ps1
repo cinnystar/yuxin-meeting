@@ -17,4 +17,10 @@ $rows = $rows | Sort-Object $key
 $hdr = @($lines[0], $lines[1], ('// 最後更新：' + (Get-Date -Format 'yyyy/MM/dd HH:mm:ss')), 'window.MEETING_DATA=[')
 $txt = ($hdr -join "`n") + "`n" + ($rows -join ",`n") + "`n];`n"
 [IO.File]::WriteAllText($out, $txt, (New-Object Text.UTF8Encoding $false))
-"已新增 $Id（共 $($rows.Count) 筆，依日期排序）"
+# 更新 ?v= 版本號，讓瀏覽器重新抓資料，不沿用舊快取
+$v = Get-Date -Format 'yyyyMMddHHmmss'
+foreach ($h in @((Join-Path $PSScriptRoot '..\index.html'), (Join-Path $PSScriptRoot '..\app\index.html'))) {
+  $t = [IO.File]::ReadAllText($h, [Text.Encoding]::UTF8)
+  [IO.File]::WriteAllText($h, ($t -replace '\?v=\d+', "?v=$v"), (New-Object Text.UTF8Encoding $false))
+}
+"已新增 $Id（共 $($rows.Count) 筆，依日期排序；版本號 $v）"
